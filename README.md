@@ -1,15 +1,19 @@
-# Palm Fruit Ripeness Detection using YOLOv8
+# Deteksi Tingkat Kematangan Buah Kelapa Sawit Menggunakan YOLOv8
 
-Object detection untuk mengidentifikasi tingkat kematangan buah kelapa sawit berdasarkan citra.
+Proyek *Object Detection* untuk mengidentifikasi tingkat kematangan buah kelapa sawit berdasarkan citra digital.
 
-## Project Overview
+## Gambaran Umum Proyek
 
-- Deteksi tiga kategori kematangan: belum masak, masak, dan terlalu masak.
-- Pemeriksaan distribusi kelas dan anotasi.
-- Augmentasi citra pada data train.
-- Training YOLOv8s dan evaluasi menggunakan Precision, Recall, mAP@50, dan mAP@50-95.
+Proyek ini bertujuan untuk mendeteksi dan mengidentifikasi tingkat kematangan buah kelapa sawit menggunakan model YOLOv8.
 
-## Tech Stack
+Ruang lingkup proyek meliputi:
+
+- Mendeteksi tiga kategori kematangan buah sawit: belum masak, masak, dan terlalu masak.
+- Memeriksa distribusi kelas dan kualitas anotasi dataset.
+- Melakukan augmentasi citra pada data pelatihan (*training*).
+- Melatih model YOLOv8s dan mengevaluasi performanya menggunakan metrik Precision, Recall, mAP@50, dan mAP@50-95.
+
+## Teknologi yang Digunakan
 
 - Python
 - Ultralytics YOLOv8
@@ -19,7 +23,7 @@ Object detection untuk mengidentifikasi tingkat kematangan buah kelapa sawit ber
 - Roboflow
 - Google Colab
 
-## Repository Structure
+## Struktur Repository
 
 ```text
 palm-fruit-ripeness-detection/
@@ -33,45 +37,62 @@ palm-fruit-ripeness-detection/
 
 ## Dataset
 
-Dataset is downloaded from Roboflow at runtime. The notebook requests a Roboflow API key interactively; do not commit API keys or other credentials.
+Dataset diunduh dari Roboflow secara langsung saat notebook dijalankan. Notebook meminta API Key Roboflow melalui input interaktif. Jangan mengunggah API Key atau kredensial lainnya ke repository GitHub.
+
+Informasi dataset:
 
 - Workspace: `capstone-djnls`
 - Project: `kematangan-buah-sawit-p4q5x`
-- Version: `4`
-- Export format: YOLOv8
+- Versi: `4`
+- Format ekspor: YOLOv8
 
-Dataset access may require permission from the dataset owner.
+**Catatan:** Akses dataset mungkin memerlukan izin dari pemilik dataset.
 
-## Training Configuration
+## Konfigurasi Pelatihan Model
 
-| Parameter | Value |
+| Parameter | Nilai |
 |---|---:|
 | Model | `yolov8s.pt` |
-| Epochs | 75 |
-| Batch size | 16 |
-| Image size | 640 |
-| Random seed | 42 |
-| Train/validation split | 80% / 20% of original training images |
+| Epoch | 75 |
+| Batch Size | 16 |
+| Ukuran Citra (Image Size) | 640 |
+| Random Seed | 42 |
+| Pembagian Data | 80% / 20% dari data pelatihan asli |
 
-## Methodology Note
+## Metodologi
 
-The notebook separates the original training images into train and validation subsets **before augmentation**. Augmentation is applied only to the training subset to reduce the risk of data leakage.
+Notebook menerapkan pemisahan data pelatihan asli menjadi data training dan validation sebelum proses augmentasi dilakukan.
 
-This is a cleaned and reproducible workflow based on the supplied notebook. Run the notebook from top to bottom to generate new metrics. Previously displayed metrics from the source notebook should not be attributed to this revised pipeline unless the experiment is rerun.
+Augmentasi citra hanya diterapkan pada data training. Pendekatan ini bertujuan untuk mengurangi risiko *data leakage*, yaitu kondisi ketika informasi dari data validasi secara tidak langsung memengaruhi proses pelatihan model.
 
-## How to Run
+Notebook ini merupakan alur kerja yang telah dirapikan berdasarkan notebook sumber agar proses eksperimen lebih terstruktur dan dapat direproduksi.
 
-1. Open `notebooks/palm-fruit-ripeness-detection.ipynb` in Google Colab.
-2. Select a runtime (GPU recommended).
-3. Run the installation and setup cells.
-4. Enter your own Roboflow API key when prompted.
-5. Run the remaining cells in order.
-6. Upload sample test images in the inference section.
+Untuk memperoleh hasil evaluasi yang baru, jalankan seluruh notebook dari awal hingga akhir. Metrik yang ditampilkan pada notebook sumber sebelumnya tidak dapat dianggap sebagai hasil dari pipeline yang telah direvisi sebelum eksperimen dijalankan ulang.
 
-## Results
+## Cara Menjalankan Proyek
 
-Place selected result images, plots, and evaluation summaries in the `results/` directory after rerunning the experiment. Do not upload the full dataset or large model weights unless you have a clear reason and have checked file-size and licensing constraints.
+1. Buka file `notebooks/palm-fruit-ripeness-detection.ipynb` menggunakan Google Colab.
+2. Pilih runtime yang tersedia. Penggunaan GPU direkomendasikan untuk mempercepat proses pelatihan.
+3. Jalankan sel instalasi dan konfigurasi lingkungan.
+4. Masukkan API Key Roboflow milik sendiri ketika diminta.
+5. Jalankan seluruh sel notebook secara berurutan.
+6. Unggah citra uji pada bagian inferensi untuk mencoba model deteksi.
 
-## Author
+## Hasil dan Evaluasi
 
-Tommy Andrian
+Setelah eksperimen dijalankan ulang, simpan gambar hasil prediksi, grafik pelatihan, dan ringkasan evaluasi model ke dalam direktori `results/`.
+
+Hasil evaluasi dapat mencakup:
+
+- Precision
+- Recall
+- mAP@50
+- mAP@50-95
+- Confusion Matrix
+- Contoh hasil deteksi
+
+Hindari mengunggah seluruh dataset atau file bobot model berukuran besar tanpa mempertimbangkan kebutuhan penyimpanan, ukuran file, dan ketentuan lisensinya.
+
+## Penulis
+
+**Tommy Andrian**
